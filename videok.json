@@ -1,12 +1,24 @@
 [
   {
+    "id": "mx0myl3i30h",
+    "url": "https://videa.hu/player?v=CTGRlMBJSjyq4npG",
+    "title": "A lúzer",
+    "type": "videa",
+    "src": "https://videa.hu/player?v=CTGRlMBJSjyq4npG",
+    "label": "Videa",
+    "series": "Breaking Bad - Totál Szívás",
+    "season": 1,
+    "episode": 1,
+    "category": "Dráma"
+  },
+  {
     "id": "mwxxv6oaddj",
     "url": "https://ok.ru/videoembed/9506293287635?nochat=1",
     "title": "A Ravasz, az Agy és a két füstölgő puskacső",
     "type": "iframe",
     "src": "https://ok.ru/videoembed/9506293287635?nochat=1",
     "label": "ok.ru",
-    "thumb":"https://www.vintagemovieposters.co.uk/wp-content/uploads/2015/07/lockstockquadlarge1.jpg",
+    "thumb": "https://www.vintagemovieposters.co.uk/wp-content/uploads/2015/07/lockstockquadlarge1.jpg",
     "category": "Komédia"
   },
   {
