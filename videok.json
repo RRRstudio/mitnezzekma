@@ -2,15 +2,15 @@
   {
     "id": "mx0n7i826i4",
     "url": "https://videa.hu/player?v=OKmVXhDS2E7OBdE3",
-    "title": "A zsák pedig a folyóbanc",
+    "title": "A zsák pedig a folyóban",
     "type": "videa",
     "src": "https://videa.hu/player?v=OKmVXhDS2E7OBdE3",
     "label": "Videa",
+    "thumb": "https://i.ebayimg.com/images/g/cJYAAOSwo-RZujvH/s-l400.jpg",
+    "category": "Dráma",
     "series": "Breaking Bad - Totál Szívás",
     "season": 1,
-    "thumb": "https://i.ebayimg.com/images/g/cJYAAOSwo-RZujvH/s-l400.jpg",
-    "episode": 3,
-    "category": "Dráma"
+    "episode": 3
   },
   {
     "id": "mx0n5nh1jje",
