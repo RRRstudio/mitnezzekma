@@ -8,6 +8,7 @@
     "label": "Videa",
     "series": "Breaking Bad - Totál Szívás",
     "season": 1,
+    "thumb": "https://i.ebayimg.com/images/g/cJYAAOSwo-RZujvH/s-l400.jpg",
     "episode": 3,
     "category": "Dráma"
   },
@@ -19,6 +20,7 @@
     "src": "https://videa.hu/player?v=gCdqla6ko54RJ4Qk",
     "label": "Videa",
     "series": "Breaking Bad - Totál Szívás",
+    "thumb": "https://i.ebayimg.com/images/g/cJYAAOSwo-RZujvH/s-l400.jpg",
     "season": 1,
     "episode": 2,
     "category": "Dráma"
@@ -30,6 +32,7 @@
     "type": "videa",
     "src": "https://videa.hu/player?v=CTGRlMBJSjyq4npG",
     "label": "Videa",
+    "thumb": "https://i.ebayimg.com/images/g/cJYAAOSwo-RZujvH/s-l400.jpg",
     "series": "Breaking Bad - Totál Szívás",
     "season": 1,
     "episode": 1,
