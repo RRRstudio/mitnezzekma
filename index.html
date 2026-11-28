@@ -486,7 +486,7 @@ if(tv){h.classList.add('tv');window.ZS_TV=true}}catch(e){}})();
   html.lite .card,html.lite .hero{background-color:#1a0d2b}
   html.lite[data-theme="light"] .card{background-color:#fff}
   /* TV: távirányító (nyilak + OK), nagyobb célpontok, képernyőszél-biztos tér */
-  html.tv .about,html.tv #abNote,html.tv .adbanner,html.tv .adslot,html.tv .arrows,html.tv #randBtn2{display:none!important}
+  html.tv .about,html.tv #abNote,html.tv .arrows,html.tv #randBtn2{display:none!important}
   html.tv header{padding:16px 4vw}
   html.tv main{padding:24px 4vw 60px}
   html.tv .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -569,7 +569,7 @@ if(tv){h.classList.add('tv');window.ZS_TV=true}}catch(e){}})();
   <div id="content"></div>
   <!-- reklám (Adsterra) -->
   <div class="adslot" style="display:flex;justify-content:center;margin:34px 0 10px;min-height:10px;position:relative;z-index:3;overflow:hidden">
-    <script>if(!window.ZS_TV){var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bancadeltempoidea.org/21/8c6d89939ec360819afa70a7d13d4ff4';document.currentScript.parentNode.insertBefore(s,document.currentScript)}</script>
+    <script>(function(){var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bancadeltempoidea.org/21/8c6d89939ec360819afa70a7d13d4ff4';document.currentScript.parentNode.insertBefore(s,document.currentScript)})();</script>
     <div id="container-8c6d89939ec360819afa70a7d13d4ff4"></div>
   </div>
   <section class="about" id="about" aria-labelledby="aboutTitle">
@@ -1465,7 +1465,6 @@ init();
 <!-- reklám (Adsterra/felugró): nem tölt be a kereső, a fejléc és az ablakok kattintásainál, és eszközönként legfeljebb percenként egyszer -->
 <script>
 (function () {
-  if (window.ZS_TV) return;
   var SRC = 'https://aarems.org/1/eec35253d864ddd60faf244cc7bdd7dc', KEY = 'zs-pop', GAP = 1 * 60 * 1000, loaded = false;
   // a fejléc (kereső, gombok), a beállító ablakok és a hozzáadó panel kattintásait nem látja a reklámszkript
   ['header', 'dialog', '#drawer'].forEach(function (sel) {
@@ -1592,6 +1591,6 @@ init();
 })();
 </script>
 <!-- reklám (Adsterra Social Bar) -->
-<script>if(!window.ZS_TV){var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://bancadeltempoidea.org/14/2a9f1ae2cc016c1426311b7cb66f1f3b';document.body.appendChild(s)}</script>
+<script>(function(){var s=document.createElement('script');s.setAttribute('data-cfasync','false');s.src='https://bancadeltempoidea.org/14/2a9f1ae2cc016c1426311b7cb66f1f3b';document.body.appendChild(s)})();</script>
 </body>
 </html>
