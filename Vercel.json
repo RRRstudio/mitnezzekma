@@ -1,0 +1,7 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/f/:id", "destination": "/index.html" },
+    { "source": "/s/:name", "destination": "/index.html" }
+  ]
+}
