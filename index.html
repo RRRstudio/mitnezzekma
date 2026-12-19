@@ -1257,6 +1257,8 @@ function syncMeta() {
   document.title = it ? it.title + ' | mitnezzekma' : (currentSeries ? currentSeries + ' | mitnezzekma' : BASE_TITLE);
   const md = document.querySelector('meta[name="description"]');
   if (md) md.content = it ? (it.title + ' online, ingyen a mitnezzekma oldalon.') : 'mitnezzekma: online filmek és sorozatok egy helyen. Kategóriák, véletlen film gomb, sorozatok évadokkal és részekkel.';
+  const cn = document.querySelector('link[rel="canonical"]');
+  if (cn) cn.href = it ? 'https://mitnezzekma.vercel.app/f/' + encodeURIComponent(it.id) : (currentSeries ? 'https://mitnezzekma.vercel.app/s/' + encodeURIComponent(currentSeries) : 'https://mitnezzekma.vercel.app/');
 }
 // strukturált adat (JSON-LD): a listázott filmek VideoObject-ként a keresőnek
 function updateJsonLd() {
@@ -1268,8 +1270,16 @@ function updateJsonLd() {
   }));
   el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Filmek és sorozatok', itemListElement: list });
 }
+// tiszta címek: /f/<azonosító> film, /s/<név> sorozat (vercel.json továbbítja ide)
+function routeFromPath() {
+  const m = location.pathname.match(/^\/f\/([^/]+)\/?$/);
+  if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return ''; } }
+  const n = location.pathname.match(/^\/s\/([^/]+)\/?$/);
+  if (n) { try { return 's/' + decodeURIComponent(n[1]); } catch (e) { return ''; } }
+  return '';
+}
 function onHash() {
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1) || routeFromPath();
   const prevSeries = currentSeries;
   if (h.startsWith('s/')) {
     let name = h.slice(2); try { name = decodeURIComponent(name); } catch (e) {}
