@@ -16,6 +16,7 @@ if(tv){h.classList.add('tv');window.ZS_TV=true}}catch(e){}})();
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="mitnezzekma: online filmek és sorozatok egy helyen. Kategóriák, véletlen film gomb, sorozatok évadokkal és részekkel.">
 <link rel="canonical" href="https://mitnezzekma.vercel.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"mitnezzekma","alternateName":"Online filmek ingyen","url":"https://mitnezzekma.vercel.app/","inLanguage":"hu"}</script>
 <meta property="og:url" content="https://mitnezzekma.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="mitnezzekma">
@@ -1015,6 +1016,7 @@ function makeCard(o) {
 }
 
 function render() {
+  updateJsonLd();
   const badge = $('#badge'); badge.textContent = editable() ? 'szerkesztő mód' : 'csak olvasás'; badge.classList.toggle('on', editable());
   updateNames();
   const isSeries = currentSeries !== null;
@@ -1253,6 +1255,18 @@ const BASE_TITLE = 'mitnezzekma | Online filmek ingyen';
 function syncMeta() {
   const it = playing ? items.find(i => i.id === playing) : null;
   document.title = it ? it.title + ' | mitnezzekma' : (currentSeries ? currentSeries + ' | mitnezzekma' : BASE_TITLE);
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.content = it ? (it.title + ' online, ingyen a mitnezzekma oldalon.') : 'mitnezzekma: online filmek és sorozatok egy helyen. Kategóriák, véletlen film gomb, sorozatok évadokkal és részekkel.';
+}
+// strukturált adat (JSON-LD): a listázott filmek VideoObject-ként a keresőnek
+function updateJsonLd() {
+  let el = document.getElementById('ldItems');
+  if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'ldItems'; document.head.appendChild(el); }
+  const list = items.filter(i => i && i.id && i.title).slice(0, 200).map((i, n) => ({
+    '@type': 'ListItem', position: n + 1, url: 'https://mitnezzekma.vercel.app/#' + encodeURIComponent(i.id), name: i.title,
+    item: { '@type': i.series ? 'TVSeries' : 'Movie', name: i.title, ...(i.thumb && /^https?:/.test(i.thumb) ? { image: i.thumb } : {}), ...(i.series ? { partOfSeries: { '@type': 'TVSeries', name: i.series } } : {}) }
+  }));
+  el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Filmek és sorozatok', itemListElement: list });
 }
 function onHash() {
   const h = location.hash.slice(1);
