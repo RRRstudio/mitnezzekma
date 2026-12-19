@@ -974,15 +974,22 @@ function lazyPic(el) {
   }), { rootMargin: '300px' });
   picObs.observe(el);
 }
+// alap borítókép, ha a filmhez nincs feltöltött kép
+const DEFAULT_THUMB = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'>" +
+  "<defs><radialGradient id='g' cx='70%' cy='30%' r='75%'><stop offset='0' stop-color='#7a2cff'/><stop offset='.6' stop-color='#241040'/><stop offset='1' stop-color='#0b0612'/></radialGradient></defs>" +
+  "<rect width='1280' height='720' fill='url(#g)'/>" +
+  "<rect x='40' y='40' width='1200' height='640' rx='28' fill='none' stroke='#ffe629' stroke-width='6' stroke-dasharray='28 18' opacity='.7'/>" +
+  "<text x='640' y='390' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='300' fill='#ffe629' opacity='.9'>M</text>" +
+  "<text x='640' y='520' text-anchor='middle' font-family='Impact,Arial Black,sans-serif' font-size='64' letter-spacing='4' fill='#ff2e93'>MITNEZZEKMA</text>" +
+  "</svg>");
 function makeCard(o) {
   const card = document.createElement('div'); card.className = 'card';
   card.style.setProperty('--i', Math.min(o.i || 0, 14));
   const pic = document.createElement('div'); pic.className = 'pic' + (o.thumb ? '' : ' nothumb'); pic.setAttribute('role', 'img'); pic.setAttribute('aria-label', (o.title || 'Film') + ', borítókép');
-  if (o.thumb) {
-    if (window.ZS_LITE && 'IntersectionObserver' in window) { pic.dataset.bg = o.thumb; lazyPic(pic); }
-    else pic.style.backgroundImage = 'url(' + o.thumb + ')';
-  }
-  else { const em = document.createElement('span'); em.className = 'emoji'; em.textContent = (o.title || '?').trim().charAt(0).toUpperCase(); pic.appendChild(em); }
+  const cover = o.thumb || DEFAULT_THUMB;
+  if (window.ZS_LITE && 'IntersectionObserver' in window) { pic.dataset.bg = cover; lazyPic(pic); }
+  else pic.style.backgroundImage = 'url(\'' + cover + '\')';
   if (o.tag) { const tg = document.createElement('div'); tg.className = 'tag'; tg.textContent = o.tag; pic.appendChild(tg); }
   const play = document.createElement('div'); play.className = 'play'; play.innerHTML = '<span>▶</span>';
   pic.appendChild(play);
@@ -1035,8 +1042,8 @@ function makeHero(e) {
     kicker = 'Legújabb sorozat'; btn = 'Megnyitás'; action = () => { location.hash = 's/' + encodeURIComponent(e.name); };
   }
   const h = document.createElement('section'); h.className = 'hero';
-  const bg = document.createElement('div'); bg.className = 'hero-bg' + (thumb ? '' : ' nothumb'); bg.setAttribute('role', 'img'); bg.setAttribute('aria-label', 'Kiemelt film háttérképe');
-  if (thumb) bg.style.backgroundImage = 'url(' + thumb + ')';
+  const bg = document.createElement('div'); bg.className = 'hero-bg'; bg.setAttribute('role', 'img'); bg.setAttribute('aria-label', 'Kiemelt film háttérképe');
+  bg.style.backgroundImage = 'url(\'' + (thumb || DEFAULT_THUMB) + '\')';
   const inn = document.createElement('div'); inn.className = 'hero-in';
   const k = document.createElement('span'); k.className = 'kicker'; k.textContent = kicker;
   const h2 = document.createElement('h2'); h2.textContent = title;
@@ -1191,7 +1198,7 @@ function openPlayer(id) {
   }).catch(() => {});
   setupBadBtn(id);
   $('#hint').style.display = it.type === 'iframe' ? 'block' : 'none';
-  const amb = $('#ambient'); amb.style.backgroundImage = it.thumb ? 'url(' + it.thumb + ')' : ''; amb.classList.toggle('nothumb', !it.thumb);
+  const amb = $('#ambient'); amb.style.backgroundImage = 'url(\'' + (it.thumb || DEFAULT_THUMB) + '\')'; amb.classList.remove('nothumb');
   // sorozat: előző / következő rész
   nav = {};
   const ovNav = $('#ovNav');
